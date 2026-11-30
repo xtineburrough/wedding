@@ -2,7 +2,7 @@
 // To add or remove photos, edit this list (files live in the images/ folder).
 const IMAGES = [
   "portraits.jpg",
-  ...Array.from({ length: 19 }, (_, i) => `Untitled-${i + 1}.jpg`),
+  ...Array.from({ length: 19 }, (_, i) => `xtine-tony${String(i + 1).padStart(2, "0")}.jpg`),
 ];
 
 const INTERVAL_MS = 4000; // time each photo is shown (3000–4000 feels right)
