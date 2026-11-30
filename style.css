@@ -1,0 +1,116 @@
+:root {
+  --fade: 1.5s;            /* crossfade length between photos */
+  --text: #fff;
+  --card-bg: rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #111;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+/* ---------- Rotating background ---------- */
+.bg, .bg-shade {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+
+.bg .slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity var(--fade) ease-in-out;
+}
+.bg .slide.active { opacity: 1; }
+
+/* darkens photos slightly so text stays readable */
+.bg-shade {
+  z-index: -1;
+  background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.35));
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: normal;
+  letter-spacing: .04em;
+  margin: 0 0 1rem;
+}
+.hero .date  { font-size: clamp(1.1rem, 3vw, 1.8rem); margin: 0; }
+.hero .venue { font-size: clamp(1rem, 2.5vw, 1.4rem); letter-spacing: .25em; text-transform: uppercase; margin: .5rem 0 0; }
+.scroll-hint {
+  margin-top: 3rem;
+  color: var(--text);
+  font-size: 2rem;
+  text-decoration: none;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+/* ---------- Content cards ---------- */
+.content {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.card h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.1rem;
+  font-weight: normal;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.card h3 { margin: 1.25rem 0 .25rem; font-size: 1rem; }
+.card p  { margin: 0 0 1rem; }
+.card ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.card .small { font-size: .9rem; opacity: .85; }
+address { font-style: normal; }
+
+.button {
+  display: inline-block;
+  padding: .6rem 1.2rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.button:hover { background: #fff; color: #000; }
+
+footer { text-align: center; }
+footer a { color: var(--text); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg .slide { transition: none; }
+  .scroll-hint { animation: none; }
+  html { scroll-behavior: auto; }
+}
